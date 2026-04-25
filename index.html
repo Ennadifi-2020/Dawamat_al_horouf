@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+<meta charset="UTF-8">
+<title>دوّامة الحروف - نظيف</title>
+
+<style>
+
+/* 🌌 الخلفية الشعرية */
+body {
+    font-family: Arial;
+    direction: rtl;
+    text-align: center;
+    margin: 0;
+    padding: 0;
+    color: white;
+
+    background: linear-gradient(rgba(0,0,0,0.7), rgba(0,0,0,0.8)),
+    url('https://images.unsplash.com/photo-1526392060635-9d6019884377?auto=format&fit=crop&w=1600&q=80');
+
+    background-size: cover;
+    background-position: center;
+    background-attachment: fixed;
+}
+
+/* 📦 الصندوق الرئيسي */
+.container {
+    background: rgba(0,0,0,0.65);
+    width: 70%;
+    margin: 40px auto;
+    padding: 20px;
+    border-radius: 15px;
+    box-shadow: 0 0 20px rgba(255,255,255,0.2);
+}
+
+/* ✍️ الحقول */
+input, textarea {
+    width: 90%;
+    padding: 10px;
+    margin: 5px;
+    border: none;
+    border-radius: 8px;
+}
+
+/* 🎮 الأزرار */
+button {
+    padding: 10px 15px;
+    margin: 5px;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    font-weight: bold;
+}
+
+#send {
+    background: #ffffff;
+    color: #000;
+}
+
+#reset {
+    background: crimson;
+    color: white;
+}
+
+/* 📜 الأبيات */
+.poem {
+    background: rgba(255,255,255,0.1);
+    margin: 5px;
+    padding: 10px;
+    border-radius: 8px;
+    border-right: 3px solid white;
+}
+
+h1, h3, p {
+    text-shadow: 0 0 5px black;
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<h1>🏆 مسابقة دوّامة الحروف</h1>
+<h3>🎤 تقديم: نظيف</h3>
+
+<input id="p1" placeholder="اسم اللاعب 1">
+<input id="p2" placeholder="اسم اللاعب 2">
+
+<p id="turn">ابدأ اللعبة</p>
+
+<textarea id="input" placeholder="اكتب بيت الشعر هنا..."></textarea><br>
+
+<button id="send" onclick="submitPoem()">إرسال</button>
+<button id="reset" onclick="resetGame()">إعادة تشغيل</button>
+
+<p id="msg" style="color:yellow;"></p>
+
+<h3>📜 الأبيات</h3>
+<div id="list"></div>
+
+</div>
+
+<script>
+
+let poems = [];
+let player = 1;
+
+function lastChar(text){
+    return text.trim().slice(-1);
+}
+
+function getName(p){
+    return p === 1
+    ? document.getElementById("p1").value || "اللاعب 1"
+    : document.getElementById("p2").value || "اللاعب 2";
+}
+
+function submitPoem(){
+
+    let text = document.getElementById("input").value.trim();
+    let msg = document.getElementById("msg");
+
+    if(text === "") return;
+
+    if(poems.length > 0){
+        let required = lastChar(poems[poems.length - 1]);
+
+        if(text[0] !== required){
+            msg.innerText = "❌ يجب أن يبدأ البيت بالحرف: " + required;
+            return;
+        }
+    }
+
+    msg.innerText = "";
+
+    poems.push(text);
+
+    document.getElementById("list").innerHTML +=
+        "<div class='poem'><b>" + getName(player) + ":</b> " + text + "</div>";
+
+    player = player === 1 ? 2: 1;
+
+    document.getElementById("turn").innerText =
+        "الدور: " + getName(player);
+
+    document.getElementById("input").value = "";
+}
+
+function resetGame(){
+    poems = [];
+    player = 1;
+    document.getElementById("list").innerHTML = "";
+    document.getElementById("msg").innerText = "";
+    document.getElementById("turn").innerText = "ابدأ اللعبة";
+}
+
+</script>
+
+</body>
+</html>
